@@ -19,6 +19,6 @@ export class ThirdComponent implements OnInit {
   }
 
   postSelectionChange() {
-    // get comments by post id
+    this.postsService.getAllCommentsByPostId(this.selectControl.value);
   }
 }

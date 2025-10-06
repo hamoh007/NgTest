@@ -17,6 +17,10 @@ export class PostsService {
   }
 
   getAllCommentsByPostId(postId: number) {
-    // method: get url: https://jsonplaceholder.typicode.com/posts/${postId}/comments response: IComment[]
+    this.httpClient
+      .get<IComment[]>(
+        `https://jsonplaceholder.typicode.com/posts/${postId}/comments`
+      )
+      .subscribe((comments) => this.comments$.next(comments));
   }
 }
